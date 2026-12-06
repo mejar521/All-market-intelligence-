@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>All Markets Intelligence 2026</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3fb;--muted:#9fb0c7;--accent:#63b3ed;--green:#48c78e;--yellow:#f6c85f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2c);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:#0b1220dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:800}.heading{font-size:24px;font-weight:800;margin:6px 0}.sub{color:var(--muted);font-size:13px}
+.wrap{max-width:1200px;margin:auto;padding:16px}.notice{background:#332b16;border:1px solid #6b5722;color:#f9e8b0;padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:18px;font-weight:750;margin-top:7px}.metric-note{color:var(--muted);font-size:11px;margin-top:5px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0;position:sticky;top:84px;background:#0b1220f2;z-index:4}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650;white-space:nowrap}
+nav button.active,.btn.primary{background:#17436a;border-color:#276da5}
+section{display:none}section.active{display:block}.section-title{font-size:19px;margin:8px 0 12px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;background:#0c1626;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);font:inherit}
+textarea{min-height:110px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chartbox{height:520px;overflow:hidden;border-radius:12px;background:#0c1626}.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.link{display:block;text-decoration:none;color:var(--text);background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:11px}.link small{display:block;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.pill{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;font-size:11px;color:var(--muted)}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:24px 10px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.chartbox{height:430px}.heading{font-size:21px}nav{top:82px}}
+@media(max-width:420px){.links{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">FREE RESEARCH WORKSPACE</div>
+ <div class="heading">ALL MARKETS INTELLIGENCE 2026</div>
+ <div class="sub">iPad Safari Dashboard · Educational research · No paid API required</div>
+</header>
+<div class="wrap">
+ <div class="notice"><b>Data transparency:</b> Charts and calendar are embedded from TradingView and require internet. Some exchange data may be delayed or unavailable. This dashboard does not reveal private institutional orders and does not generate guaranteed buy/sell signals.</div>
+ <div class="grid">
+  <div class="card"><div class="metric-label">Coverage</div><div class="metric-value">8 Markets</div><div class="metric-note">Global research categories</div></div>
+  <div class="card"><div class="metric-label">Report Types</div><div class="metric-value">Daily / Weekly / Monthly</div><div class="metric-note">Create and copy research notes</div></div>
+  <div class="card"><div class="metric-label">Data Access</div><div class="metric-value">Free sources</div><div class="metric-note">Provider limits may apply</div></div>
+  <div class="card"><div class="metric-label">Last opened</div><div class="metric-value" id="today"></div><div class="metric-note">Device date</div></div>
+ </div>
+ <nav>
+  <button class="active" data-tab="overview">Overview</button>
+  <button data-tab="charts">Live Charts</button>
+  <button data-tab="calendar">Economic Calendar</button>
+  <button data-tab="news">News & Sources</button>
+  <button data-tab="reports">Reports</button>
+  <button data-tab="watchlist">Watchlist</button>
+ </nav>
+
+ <section id="overview" class="active">
+  <h2 class="section-title">Market Intelligence Overview</h2>
+  <div class="two">
+   <div class="panel">
+    <h3>Research coverage</h3>
+    <table><thead><tr><th>Market</th><th>Examples</th><th>Source</th></tr></thead><tbody>
+     <tr><td>Equities</td><td>Nifty 50, S&amp;P 500, Nasdaq</td><td>TradingView</td></tr>
+     <tr><td>Forex</td><td>EUR/USD, GBP/USD, USD/JPY</td><td>TradingView</td></tr>
+     <tr><td>Commodities</td><td>Gold, Silver, WTI Crude</td><td>TradingView</td></tr>
+     <tr><td>Crypto</td><td>BTC, ETH</td><td>TradingView</td></tr>
+     <tr><td>Bonds</td><td>US 10Y yield, bond trends</td><td>FRED / TradingView</td></tr>
+     <tr><td>Economy</td><td>Inflation, GDP, rates, jobs</td><td>FRED / World Bank</td></tr>
+    </tbody></table>
+   </div>
+   <div class="panel">
+    <h3>Daily research checklist</h3>
+    <div class="field"><label><input type="checkbox"> Check global index direction</label></div>
+    <div class="field"><label><input type="checkbox"> Review major currency pairs</label></div>
+    <div class="field"><label><input type="checkbox"> Review gold, silver and crude</label></div>
+    <div class="field"><label><input type="checkbox"> Check crypto market trend</label></div>
+    <div class="field"><label><input type="checkbox"> Review economic calendar</label></div>
+    <div class="field"><label><input type="checkbox"> Record important news and sources</label></div>
+    <p class="small">Checklist state is temporary; save important findings in Reports.</p>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+   <h3>How to read the dashboard</h3>
+   <p class="small">1. Open Live Charts and select an instrument. 2. Check the Economic Calendar for high-impact events. 3. Verify news using original sources. 4. Record what happened, possible impact, evidence and uncertainty. 5. Create a report and copy it into your Google Sheets record.</p>
+  </div>
+ </section>
+
+ <section id="charts">
+  <h2 class="section-title">Live Market Charts</h2>
+  <div class="panel">
+   <div class="field"><label for="symbol">Choose instrument</label>
+    <select id="symbol">
+     <optgroup label="Global Indices">
+      <option value="NASDAQ:NDX">Nasdaq 100</option><option value="SP:SPX">S&amp;P 500</option><option value="TVC:NI225">Nikkei 225</option><option value="NSE:NIFTY">Nifty 50</option><option value="BSE:SENSEX">Sensex</option>
+     </optgroup>
+     <optgroup label="Forex"><option value="OANDA:EURUSD">EUR/USD</option><option value="OANDA:GBPUSD">GBP/USD</option><option value="OANDA:USDJPY">USD/JPY</option><option value="OANDA:AUDUSD">AUD/USD</option><option value="OANDA:USDCAD">USD/CAD</option>
+     </optgroup>
+     <optgroup label="Commodities"><option value="OANDA:XAUUSD">Gold (XAU/USD)</option><option value="OANDA:XAGUSD">Silver (XAG/USD)</option><option value="TVC:USOIL">WTI Crude Oil</option>
+     </optgroup>
+     <optgroup label="Crypto"><option value="BINANCE:BTCUSDT">Bitcoin</option><option value="BINANCE:ETHUSDT">Ethereum</option>
+     </optgroup>
+     <optgroup label="Bonds"><option value="TVC:US10Y">US 10Y Yield</option></optgroup>
+    </select>
+   </div>
+   <div class="chartbox" id="chart"></div>
+   <p class="small">Chart provided by TradingView. Prices, trading hours and exchange entitlements depend on the provider. Confirm important values with the relevant exchange or broker.</p>
+  </div>
+ </section>
+
+ <section id="calendar">
+  <h2 class="section-title">Economic Calendar</h2>
+  <div class="panel">
+   <div class="tradingview-widget-container" style="height:650px">
+    <div class="tradingview-widget-container__widget" style="height:610px"></div>
+    <div class="tradingview-widget-copyright small">Calendar by <a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">TradingView</a></div>
+   </div>
+   <p class="small">Use event time in the timezone displayed by the provider. Check central-bank and government releases for confirmation.</p>
+  </div>
+ </section>
+
+ <section id="news">
+  <h2 class="section-title">News & Trusted Research Sources</h2>
+  <div class="links">
+   <a class="link" href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Reuters Markets<small>Global financial headlines</small></a>
+   <a class="link" href="https://www.investing.com/" target="_blank" rel="noopener">Investing.com<small>Markets, news and calendar</small></a>
+   <a class="link" href="https://www.federalreserve.gov/" target="_blank" rel="noopener">Federal Reserve<small>US monetary policy releases</small></a>
+   <a class="link" href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED<small>Economic and rates data</small></a>
+   <a class="link" href="https://www.rbi.org.in/" target="_blank" rel="noopener">Reserve Bank of India<small>Indian monetary policy and releases</small></a>
+   <a class="link" href="https://www.nseindia.com/" target="_blank" rel="noopener">NSE India<small>Official Indian exchange information</small></a>
+   <a class="link" href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener">CFTC COT Reports<small>Weekly public futures positioning</small></a>
+   <a class="link" href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Data<small>Global development and economy data</small></a>
+   <a class="link" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView<small>Charts and market watchlists</small></a>
+   <a class="link" href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko<small>Crypto market reference</small></a>
+  </div>
+  <div class="panel" style="margin-top:12px"><h3>Institutional activity: what is public?</h3><p class="small">Use CFTC Commitments of Traders for weekly futures positioning, official exchange volume/open-interest reports, public fund disclosures and published fund-flow reports. These are not real-time bank order books and do not identify every institution's exact entry price.</p></div>
+ </section>
+
+ <section id="reports">
+  <h2 class="section-title">Research Report Builder</h2>
+  <div class="panel">
+   <div class="field"><label for="rtype">Report type</label><select id="rtype"><option>Daily Market Report</option><option>Weekly Market Report</option><option>Monthly Market Report</option></select></div>
+   <div class="field"><label for="rdate">Report date / period</label><input id="rdate" type="text" placeholder="Example: 6 December 2026"></div>
+   <div class="field"><label for="direction">Overall market view</label><select id="direction"><option>Not assessed</option><option>Positive / Risk-on</option><option>Negative / Risk-off</option><option>Mixed / Range-bound</option></select></div>
+   <div class="field"><label for="stocks">Stocks & indices</label><textarea id="stocks" placeholder="What changed? Add index, percentage, source and timestamp."></textarea></div>
+   <div class="field"><label for="forex">Forex</label><textarea id="forex" placeholder="Currency strength, pairs, levels and evidence."></textarea></div>
+   <div class="field"><label for="commodities">Commodities</label><textarea id="commodities" placeholder="Gold, silver, crude oil observations."></textarea></div>
+   <div class="field"><label for="crypto">Crypto & bonds</label><textarea id="crypto" placeholder="BTC, ETH, yields and relevant data."></textarea></div>
+   <div class="field"><label for="newsnotes">Important news & events</label><textarea id="newsnotes" placeholder="Headline, source link, publication time and possible impact."></textarea></div>
+   <div class="field"><label for="risks">Risks, uncertainty and conclusion</label><textarea id="risks" placeholder="What could invalidate this view? What data is missing?"></textarea></div>
+   <div class="actions"><button class="btn primary" id="generate">Generate report</button><button class="btn" id="save">Save on this device</button><button class="btn" id="copy">Copy report</button><button class="btn" id="clear">Clear form</button></div>
+   <div class="field"><label for="output">Generated report</label><textarea id="output" style="min-height:260px" placeholder="Your report will appear here."></textarea></div>
+   <p class="small" id="status">Saved reports stay in this browser on this device only. Export or copy important records for backup.</p>
+  </div>
+ </section>
+
+ <section id="watchlist">
+  <h2 class="section-title">Personal Watchlist</h2>
+  <div class="panel">
+   <p class="small">Use this to record values you verify from a source. This is a manual log, not an automatic price feed.</p>
+   <div class="field"><label for="wmarket">Market / instrument</label><input id="wmarket" placeholder="Example: EUR/USD"></div>
+   <div class="field"><label for="wvalue">Observed value</label><input id="wvalue" placeholder="Enter verified value"></div>
+   <div class="field"><label for="wsource">Source and timestamp</label><input id="wsource" placeholder="Example: TradingView, 10:30 IST"></div>
+   <div class="actions"><button class="btn primary" id="addwatch">Add to watchlist</button><button class="btn" id="exportwatch">Export CSV</button></div>
+   <div style="overflow:auto;margin-top:14px"><table><thead><tr><th>Instrument</th><th>Value</th><th>Source / time</th><th></th></tr></thead><tbody id="watchrows"></tbody></table></div>
+  </div>
+ </section>
+ <footer>ALL MARKETS INTELLIGENCE · Independent educational research workspace · Verify all information at original sources.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$("today").textContent=new Date().toLocaleDateString();
+$("rdate").value=new Date().toLocaleDateString();
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ btn.classList.add("active");$(btn.dataset.tab).classList.add("active");
+ if(btn.dataset.tab==="charts")loadChart();
+}));
+function loadChart(){
+ const symbol=$("symbol").value, host=$("chart");host.innerHTML="";
+ const script=document.createElement("script");script.type="text/javascript";script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";script.async=true;
+ script.innerHTML=JSON.stringify({autosize:true,symbol,interval:"D",timezone:"Asia/Kolkata",theme:"dark",style:"1",locale:"en",allow_symbol_change:true,calendar:false,withdateranges:true,hide_side_toolbar:false,details:true,hotlist:false,show_popup_button:true});
+ const box=document.createElement("div");box.className="tradingview-widget-container";box.style.height="100%";
+ const widget=document.createElement("div");widget.className="tradingview-widget-container__widget";widget.style.height="100%";box.appendChild(widget);box.appendChild(script);host.appendChild(box);
+}
+$("symbol").addEventListener("change",loadChart);
+(function calendarWidget(){
+ const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-events.js";s.async=true;
+ s.innerHTML=JSON.stringify({colorTheme:"dark",isTransparent:false,width:"100%",height:"610",locale:"en",importanceFilter:"0,1",countryFilter:"us,eu,gb,jp,cn,in,au,ca,ch"});
+ document.querySelector("#calendar .tradingview-widget-container").appendChild(s);
+})();
+function buildReport(){
+ const fields=[["Stocks & Indices","stocks"],["Forex","forex"],["Commodities","commodities"],["Crypto & Bonds","crypto"],["Important News & Events","newsnotes"],["Risks & Conclusion","risks"]];
+ let text=`ALL MARKETS INTELLIGENCE\n${$("rtype").value}\nPeriod: ${$("rdate").value}\nOverall view: ${$("direction").value}\n\n`;
+ fields.forEach(([label,id])=>text+=`${label}\n${$(id).value.trim()||"Not provided"}\n\n`);
+ text+="Research note: Verify prices, timestamps and news at original sources. This report is educational, not a trading instruction.";
+ $("output").value=text;return text;
+}
+$("generate").onclick=buildReport;
+$("copy").onclick=async()=>{if(!$("output").value)buildReport();try{await navigator.clipboard.writeText($("output").value);$("status").textContent="Report copied. Paste it into Google Sheets or your notes."}catch(e){$("output").focus();$("output").select();$("status").textContent="Select the report text and use Copy from the iPad menu."}};
+$("save").onclick=()=>{const arr=JSON.parse(localStorage.getItem("ami_reports")||"[]");arr.unshift({date:new Date().toISOString(),text:$("output").value||buildReport()});localStorage.setItem("ami_reports",JSON.stringify(arr));$("status").textContent="Report saved in this browser on this device."};
+$("clear").onclick=()=>{["stocks","forex","commodities","crypto","newsnotes","risks","output"].forEach(id=>$(id).value="");$("status").textContent="Form cleared."};
+let watch=JSON.parse(localStorage.getItem("ami_watch")||"[]");
+function renderWatch(){ $("watchrows").innerHTML="";watch.forEach((r,i)=>{const tr=document.createElement("tr");[r.market,r.value,r.source].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});const td=document.createElement("td"),b=document.createElement("button");b.textContent="Delete";b.className="btn";b.onclick=()=>{watch.splice(i,1);localStorage.setItem("ami_watch",JSON.stringify(watch));renderWatch()};td.appendChild(b);tr.appendChild(td);$("watchrows").appendChild(tr)})}
+$("addwatch").onclick=()=>{const market=$("wmarket").value.trim(),value=$("wvalue").value.trim(),source=$("wsource").value.trim();if(!market||!value){alert("Enter instrument and observed value.");return}watch.unshift({market,value,source});localStorage.setItem("ami_watch",JSON.stringify(watch));["wmarket","wvalue","wsource"].forEach(id=>$(id).value="");renderWatch()};
+$("exportwatch").onclick=()=>{const rows=[["Instrument","Observed value","Source / timestamp"],...watch.map(r=>[r.market,r.value,r.source])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="market-watchlist.csv";a.click();URL.revokeObjectURL(a.href)};
+renderWatch();
+</script>
+</body>
+</html>
